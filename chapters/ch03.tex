@@ -1,6 +1,6 @@
-\bookchapter{3}{Definitions and Technical Preliminares}
+\bookchapter{3}{Definitions and Technical Preliminaries}
 
-Exercise numbers refer to \cite{thaler2022pazk}.
+Exercise numbers and statements refer to \cite{thaler2022pazk}.
 
 \begin{exercise}{3.1}\label{ex:3.1}
     Let $A,B,C$ be $n \times n$ matrices over a field $\F$. In Section 2.2, we presented a randomized algorithm for checking that $C = AB$. The algorithm picked a random field element r, let $x = (r,\; r^2,\; \ldots,\; r^n)$, and output EQUAL if $Cx = A(Bx)$, and output NOT-EQUAL otherwise.
@@ -12,13 +12,15 @@ Exercise numbers refer to \cite{thaler2022pazk}.
             then the algorithm outputs EQUAL for every possible choice of $x$.
         \item\label{ex3.1b} If there is even one $(i,j) \in [n] \times [n]$ such that
             $C_{ij} \neq (AB)_{ij}$, then the algorithm outputs NOT-EQUAL with
-            probability at least $1 - \frac{1}{|F|}$.
+            probability at least $1 - \frac{1}{|\F|}$.
     \end{enumerate}
 \end{exercise}
 
 \begin{proof}[Solution]
-    \textbf{Part \ref{ex:3.1a}.} ...
-    \textbf{Part \ref{ex:3.1b}.} ...
+    \textbf{Exercise \ref{ex3.1a}.} We are given that (1) $C_{ij} = (AB)_{ij}$ for any pair $(i,j)$ and the algorithm outputs EQUAL if $Cx = A(Bx)$. By the associativity matrix property we know that $Cx = A(Bx) \Leftrightarrow Cx = (AB)x$ . Then, from (1) where for any $(ij): C_{ij} = (AB)_{ij} \implies Cx = (AB)x$ for any vector $x$ and the algorithm will always output EQUAL.
+
+    \textbf{Exercise \ref{ex3.1b}.} Let's suppose that there is one and only one pair of $(i,j) \in [n] \times [n]$ such that $C_{ij} \neq (AB)_{ij}$. 
+    Then, $Cx = (AB)x$ will hold for every case where $C_{ij} = (AB)_{ij}$, and since we are sure that all the other entries will 'cancel out', for the only entry that is wrong to hold then: $C_ijx_j = (AB)_ijx_j \Leftrightarrow C_ijx_j - (AB)_ijx_j = 0 \Leftrightarrow (C_ij - (AB)_ij)x_j = 0$....
 \end{proof}
 
 \begin{exercise}{3.2}\label{ex:3.2}
@@ -37,12 +39,17 @@ Exercise numbers refer to \cite{thaler2022pazk}.
     multiplications did you perform during the calculation? Can you work through a calculation of $\tilde{f}(2,4,6)$ that uses “just” 20 multiplication operations? Hint: see Lemma 3.8.
 \end{exercise}
 
+\begin{proof}[Solution]
+    Part of this solution was reused from my implementation of the \href{https://github.com/ctrldimatiaz/sumcheck}{Sum-Check protocol in Rust} selecting the option "2 - Multilinear extension through evaluations and vector r (Exercise 3.3/3.4)" and providing the inputs accordingly.
+    Under drafts we may find the output of first $f$ gives us: $\tilde{f} = 9x_2 + x_1 + 3$ and $\tilde{f}(2,4) = 3$.
+    Also, for the second one we get: $\tilde{f} = 4x_3 + x_2 + 2x_1 + 1$ and $\tilde{f}(2,4,6) = 0$.
+\end{proof}
 
 \begin{exercise}{3.4}\label{ex:3.4}
-    Exercise 3.4. Fix some prime $p$ of your choosing. Write a Python program that takes as input an array of length $2\ell$ specifying all evaluations of a function $f : \{0,1\}^\ell \to \F_p$ and a vector $r \in \F_p^\ell$, and outputs $\tilde{f}$(r).
+    Exercise 3.4. Fix some prime $p$ of your choosing. Write a Python program that takes as input an array of length $2\ell$ specifying all evaluations of a function $f : \{0,1\}^\ell \to \F_p$ and a vector $r \in \F_p^\ell$, and outputs $\tilde{f}(r)$.
 \end{exercise}
 
 \begin{proof}[Solution]
-    This solution was implemented in Rust and may be found at my implemention of the \href{https://github.com/ctrldimatiaz/sumcheck}{Sum-Check protocol in Rust} selecting the option "2 - Multilinear extension through evaluations and vector r (Exercise 3.4)" and providing the inputs accordingly.
+    This solution was implemented in Rust and may be found at my implementation of the \href{https://github.com/ctrldimatiaz/sumcheck}{Sum-Check protocol in Rust} selecting the option "2 - Multilinear extension through evaluations and vector r (Exercise 3.3/3.4)" and providing the inputs accordingly.
 \end{proof}
 
