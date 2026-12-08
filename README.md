@@ -30,14 +30,14 @@ The latest compiled PDF is built automatically on every push and may be download
 ## Building locally
 
 Requirements: a TeX Live installation with `latexmk` and `biber`, plus the packages
-`amsmath`, `amsthm`, `thmtools`, `xcolor`, `hyperref`, `cleveref` and `biblatex`.
+`amsmath`, `amsthm`, `thmtools`, `xcolor`, `hyperref`, `cleveref`, `enumitem` and `biblatex`.
 
 On Fedora:
 
 ```bash
 sudo dnf install texlive-scheme-basic latexmk biber \
   'tex(amsmath.sty)' 'tex(amssymb.sty)' 'tex(amsthm.sty)' 'tex(thmtools.sty)' \
-  'tex(xcolor.sty)' 'tex(hyperref.sty)' 'tex(cleveref.sty)' 'tex(biblatex.sty)'
+  'tex(xcolor.sty)' 'tex(hyperref.sty)' 'tex(cleveref.sty)' 'tex(biblatex.sty)' 'tex(enumitem.sty)' 
 ```
 
 Build:
